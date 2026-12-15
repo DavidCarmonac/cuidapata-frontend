@@ -1,0 +1,840 @@
+/* ======================================================
+   Paleta CuidaPata — igual a UIColor+CuidaPata.swift.
+   El tema se controla con [data-theme] (ver ThemeContext.jsx),
+   el mismo mecanismo que TemaManager.swift usa en la app.
+   ====================================================== */
+:root {
+  --cp-azul: #35759e;
+  --cp-azul-rgb: 53, 117, 158;
+  --cp-fondo: #f2f8fc;
+  --cp-tarjeta: #ffffff;
+  --cp-tinta: #243b53;
+  --cp-tinta-rgb: 36, 59, 83;
+  --cp-cielo: #d9ecf9;
+  --cp-menta: #ddf3e8;
+  --cp-menta-rgb: 46, 158, 107;
+  --cp-durazno: #ffe9dc;
+  --cp-durazno-rgb: 196, 90, 42;
+  --cp-lila: #ebe5fa;
+  --cp-borde: rgba(36, 59, 83, 0.1);
+  --cp-sombra: rgba(36, 59, 83, 0.08);
+  --radio-tarjeta: 20px;
+  --radio-chip: 8px;
+  --radio-boton: 999px;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --cp-azul: #4a8db8;
+  --cp-azul-rgb: 74, 141, 184;
+  --cp-fondo: #121a22;
+  --cp-tarjeta: #1d2833;
+  --cp-tinta: #e8f1f8;
+  --cp-tinta-rgb: 232, 241, 248;
+  --cp-cielo: #233c50;
+  --cp-menta: #21413a;
+  --cp-menta-rgb: 108, 214, 168;
+  --cp-durazno: #4a352c;
+  --cp-durazno-rgb: 255, 165, 120;
+  --cp-lila: #36304c;
+  --cp-borde: rgba(232, 241, 248, 0.09);
+  --cp-sombra: rgba(0, 0, 0, 0.3);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--cp-fondo);
+  color: var(--cp-tinta);
+  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'Quicksand', 'Nunito', sans-serif;
+  color: var(--cp-tinta);
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+a {
+  color: var(--cp-azul);
+}
+
+svg {
+  display: block;
+}
+
+/* ======================================================
+   Encabezado — barra superior + navegación por pestañas,
+   igual al patrón de la app: title bar + segmented control.
+   ====================================================== */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  background: var(--cp-tarjeta);
+  border-bottom: 1px solid var(--cp-borde);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.app-header-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  gap: 16px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.marca .marca-icono {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--cp-azul);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.marca-texto {
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.marca-texto strong {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.marca-texto span {
+  display: block;
+  font-size: 0.72rem;
+  opacity: 0.6;
+  font-weight: 600;
+}
+
+.header-acciones {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.cuenta-resumen {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-right: 6px;
+  margin-right: 6px;
+  border-right: 1px solid var(--cp-borde);
+}
+
+.cuenta-texto {
+  text-align: right;
+  line-height: 1.2;
+}
+
+.cuenta-texto .nombre {
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.cuenta-texto .correo {
+  font-size: 0.72rem;
+  opacity: 0.6;
+}
+
+.avatar-iniciales {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(var(--cp-azul-rgb), 0.14);
+  color: var(--cp-azul);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.78rem;
+  flex-shrink: 0;
+}
+
+.boton-icono {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--cp-tinta);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0.75;
+}
+
+.boton-icono:hover {
+  background: var(--cp-fondo);
+  opacity: 1;
+}
+
+.boton-salir {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  color: #d64545;
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+  padding: 7px 10px;
+  border-radius: var(--radio-boton);
+}
+
+.boton-salir:hover {
+  background: rgba(214, 69, 69, 0.1);
+}
+
+/* Navegación tipo "segmented control" — igual al UISegmentedControl de la app */
+.tabs-nav {
+  padding: 0 24px 12px;
+}
+
+.tabs-pista {
+  display: inline-flex;
+  background: var(--cp-fondo);
+  border-radius: var(--radio-boton);
+  padding: 3px;
+  gap: 2px;
+}
+
+.tab-item {
+  border: none;
+  background: transparent;
+  color: var(--cp-tinta);
+  opacity: 0.65;
+  font-weight: 700;
+  font-size: 0.86rem;
+  padding: 7px 16px;
+  border-radius: var(--radio-boton);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.tab-item.activo {
+  background: var(--cp-azul);
+  color: #fff;
+  opacity: 1;
+}
+
+.contenido {
+  flex: 1;
+  padding: 24px;
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ---------- Tarjetas ---------- */
+.tarjeta {
+  background: var(--cp-tarjeta);
+  border-radius: var(--radio-tarjeta);
+  padding: 18px 20px;
+  border: 1px solid var(--cp-borde);
+}
+
+/* Estadísticas: chip de ícono + número, no bloques sólidos de color */
+.grid-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.stat-icono {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stat-icono.t-azul {
+  background: rgba(var(--cp-azul-rgb), 0.12);
+  color: var(--cp-azul);
+}
+.stat-icono.t-menta {
+  background: rgba(var(--cp-menta-rgb), 0.14);
+  color: #1c6b4f;
+}
+:root[data-theme='dark'] .stat-icono.t-menta {
+  color: #6cd6a8;
+}
+.stat-icono.t-durazno {
+  background: rgba(var(--cp-durazno-rgb), 0.15);
+  color: #a0472a;
+}
+:root[data-theme='dark'] .stat-icono.t-durazno {
+  color: #ffa578;
+}
+.stat-icono.t-lila {
+  background: rgba(130, 110, 190, 0.15);
+  color: #6a5aa8;
+}
+
+.stat-texto .valor {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.stat-texto .etiqueta {
+  font-size: 0.78rem;
+  opacity: 0.65;
+  font-weight: 600;
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  border: none;
+  border-radius: var(--radio-boton);
+  padding: 9px 18px;
+  font-weight: 700;
+  font-size: 0.87rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: filter 0.1s ease, opacity 0.15s ease;
+}
+
+.btn:active {
+  filter: brightness(0.96);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primario {
+  background: var(--cp-azul);
+  color: #fff;
+}
+
+.btn-suave {
+  background: var(--cp-cielo);
+  color: var(--cp-tinta);
+}
+
+.btn-menta {
+  background: var(--cp-menta);
+  color: var(--cp-tinta);
+}
+
+.btn-durazno {
+  background: var(--cp-durazno);
+  color: var(--cp-tinta);
+}
+
+.btn-peligro {
+  background: rgba(214, 69, 69, 0.12);
+  color: #d64545;
+}
+
+.btn-texto {
+  background: transparent;
+  color: var(--cp-azul);
+  padding: 8px 10px;
+}
+
+.btn-pequeno {
+  padding: 6px 13px;
+  font-size: 0.78rem;
+}
+
+/* ---------- Formularios ---------- */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+  min-width: 0; /* evita que un <select> con texto largo desborde su columna del grid */
+}
+
+.campo label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 13px;
+  border-radius: 12px;
+  border: 1.5px solid var(--cp-borde);
+  background: var(--cp-fondo);
+  color: var(--cp-tinta);
+  outline: none;
+}
+
+.campo textarea {
+  resize: vertical; /* solo vertical: "resize: both" (el default) permite estirarlo más ancho que el modal */
+}
+
+/* La flecha nativa de <select> no respeta bien el padding-right (queda pegada
+   al borde), así que la apagamos y dibujamos la nuestra con espacio fijo. */
+.campo select,
+.select-simple {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23243b53' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+  background-size: 14px;
+}
+
+:root[data-theme='dark'] .campo select,
+:root[data-theme='dark'] .select-simple {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e8f1f8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  border-color: var(--cp-azul);
+}
+
+.campo-ayuda {
+  font-size: 0.74rem;
+  opacity: 0.6;
+}
+
+.fila-campos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+.checks-servicios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.check-servicio {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radio-boton);
+  background: var(--cp-fondo);
+  border: 1.5px solid var(--cp-borde);
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  user-select: none;
+  color: var(--cp-tinta);
+  opacity: 0.7;
+}
+
+.check-servicio.marcado {
+  background: rgba(var(--cp-menta-rgb), 0.16);
+  border-color: transparent;
+  opacity: 1;
+}
+
+:root[data-theme='dark'] .check-servicio.marcado {
+  color: #6cd6a8;
+}
+
+/* ---------- Tablas ---------- */
+.tabla-wrap {
+  overflow-x: auto;
+}
+
+table.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+table.tabla th {
+  text-align: left;
+  padding: 9px 14px;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.55;
+  border-bottom: 1.5px solid var(--cp-borde);
+  white-space: nowrap;
+}
+
+table.tabla td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--cp-borde);
+  vertical-align: middle;
+}
+
+table.tabla tr:last-child td {
+  border-bottom: none;
+}
+
+.fila-vacia td {
+  text-align: center;
+  opacity: 0.55;
+  padding: 34px;
+  font-size: 0.88rem;
+}
+
+.nombre-con-avatar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+/* Placeholder de foto — reemplazar <div class="avatar-foto"> por <img> cuando
+   haya fotos reales de perfil/mascota. Por ahora muestra las iniciales. */
+.avatar-foto {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: rgba(var(--cp-azul-rgb), 0.12);
+  color: var(--cp-azul);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ---------- Insignias (estilo "insignia" de la app: chip sutil, no sólido) ---------- */
+.insignia {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--radio-chip);
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.insignia-exito {
+  background: rgba(var(--cp-menta-rgb), 0.14);
+  color: #1c6b4f;
+}
+:root[data-theme='dark'] .insignia-exito {
+  color: #6cd6a8;
+}
+
+.insignia-alerta {
+  background: rgba(var(--cp-durazno-rgb), 0.15);
+  color: #a0472a;
+}
+:root[data-theme='dark'] .insignia-alerta {
+  color: #ffa578;
+}
+
+.insignia-neutra {
+  background: rgba(var(--cp-azul-rgb), 0.12);
+  color: var(--cp-azul);
+}
+
+.insignia-lila {
+  background: rgba(130, 110, 190, 0.15);
+  color: #6a5aa8;
+}
+
+.insignia-estrella {
+  background: rgba(230, 150, 40, 0.14);
+  color: #a86d10;
+}
+:root[data-theme='dark'] .insignia-estrella {
+  color: #e6a84f;
+}
+
+/* ---------- Modal ---------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 20, 26, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 20px;
+}
+
+.modal-caja {
+  background: var(--cp-tarjeta);
+  border-radius: var(--radio-tarjeta);
+  padding: 24px;
+  width: 100%;
+  max-width: 460px;
+  max-height: 88vh;
+  overflow-y: auto;
+  overflow-x: hidden; /* sin esto, overflow-y:auto hace que overflow-x también se vuelva "auto" (spec CSS) */
+  box-shadow: 0 16px 40px var(--cp-sombra);
+}
+
+.modal-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.modal-cerrar {
+  background: var(--cp-fondo);
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--cp-tinta);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Varios ---------- */
+.barra-superior-pagina {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.buscador {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.campo-con-icono {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.campo-con-icono svg {
+  position: absolute;
+  left: 12px;
+  color: var(--cp-tinta);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.campo-con-icono input {
+  width: 310px;
+  padding-left: 34px;
+  border-radius: var(--radio-boton);
+  border: 1.5px solid var(--cp-borde);
+  background: var(--cp-tarjeta);
+  color: var(--cp-tinta);
+  padding-top: 9px;
+  padding-bottom: 9px;
+  padding-right: 14px;
+  min-width: 230px;
+}
+
+/* El navegador aplica un gris propio al placeholder si no lo fijamos nosotros;
+   en fondo oscuro ese gris por defecto queda casi ilegible. */
+input::placeholder,
+textarea::placeholder {
+  color: rgba(var(--cp-tinta-rgb), 0.5);
+  opacity: 1;
+}
+
+.select-simple {
+  padding: 9px 38px 9px 13px;
+  border-radius: var(--radio-boton);
+  border: 1.5px solid var(--cp-borde);
+  background-color: var(--cp-tarjeta);
+  color: var(--cp-tinta);
+}
+
+.alerta {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 11px 14px;
+  border-radius: 13px;
+  font-size: 0.84rem;
+  margin-bottom: 14px;
+  line-height: 1.45;
+}
+
+.alerta svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.alerta-info {
+  background: rgba(var(--cp-azul-rgb), 0.08);
+  color: var(--cp-tinta);
+}
+
+.alerta-info svg {
+  color: var(--cp-azul);
+}
+
+.alerta-error {
+  background: rgba(214, 69, 69, 0.1);
+  color: #a83434;
+}
+:root[data-theme='dark'] .alerta-error {
+  color: #ff9d9d;
+}
+.alerta-error svg {
+  color: #d64545;
+}
+
+.alerta-exito {
+  background: rgba(var(--cp-menta-rgb), 0.12);
+  color: #1c6b4f;
+}
+:root[data-theme='dark'] .alerta-exito {
+  color: #6cd6a8;
+}
+.alerta-exito svg {
+  color: #2e9e6b;
+}
+
+.spinner {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  animation: girar 0.7s linear infinite;
+}
+
+.spinner.oscuro {
+  border: 2.5px solid rgba(var(--cp-azul-rgb), 0.25);
+  border-top-color: var(--cp-azul);
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Login — plano, sin degradado, como una pantalla nativa real */
+.login-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cp-fondo);
+  padding: 20px;
+}
+
+.login-caja {
+  width: 100%;
+  max-width: 380px;
+  padding: 30px 28px;
+}
+
+.login-caja .marca-login {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.login-caja .marca-icono {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--cp-azul);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.login-caja h1 {
+  font-size: 1.15rem;
+}
+
+.login-caja .marca-login span {
+  font-size: 0.78rem;
+  opacity: 0.6;
+  font-weight: 600;
+}
+
+.texto-ayuda-limitaciones {
+  font-size: 0.8rem;
+  opacity: 0.68;
+  line-height: 1.5;
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+}
+
+.texto-ayuda-limitaciones svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--cp-azul);
+  opacity: 0.8;
+}
