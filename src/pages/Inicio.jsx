@@ -57,9 +57,8 @@ export default function Inicio() {
       <div className="tarjeta">
         <h3 style={{ marginBottom: 10 }}>Bienvenido</h3>
         <p style={{ lineHeight: 1.6, opacity: 0.75, fontSize: '0.92rem' }}>
-          Desde las pestañas de arriba puedes gestionar los <strong>usuarios</strong>, las{' '}
-          <strong>mascotas</strong> y los <strong>servicios</strong> ofrecidos por los cuidadores registrados en
-          CuidaPata.
+          Desde las pestañas de arriba puedes gestionar los <strong>usuarios</strong> y las{' '}
+          <strong>mascotas</strong> registrados en CuidaPata.
         </p>
       </div>
     </div>

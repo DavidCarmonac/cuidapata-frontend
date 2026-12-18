@@ -1,13 +1,12 @@
 import { NavLink } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
-import { IconHome, IconUsers, IconPaw, IconBell, IconLogout, IconSun, IconMoon } from './Icons';
+import { IconHome, IconUsers, IconPaw, IconLogout, IconSun, IconMoon } from './Icons';
 
 const PESTANAS = [
   { to: '/', icono: IconHome, texto: 'Inicio', fin: true },
   { to: '/usuarios', icono: IconUsers, texto: 'Usuarios' },
-  { to: '/mascotas', icono: IconPaw, texto: 'Mascotas' },
-  { to: '/servicios', icono: IconBell, texto: 'Servicios' }
+  { to: '/mascotas', icono: IconPaw, texto: 'Mascotas' }
 ];
 
 function iniciales(nombre = '') {

@@ -1,10 +1,11 @@
 # CuidaPata Admin
 
 Panel web de gestión (React + Vite) para la API **CuidaPata**. Permite iniciar sesión como
-administrador y gestionar **Usuarios**, **Mascotas** y **Servicios** ofrecidos por los cuidadores.
+administrador y gestionar **Usuarios** y **Mascotas**.
 
-Usa la paleta de colores real de la app iOS (`UIColor+CuidaPata.swift`), con soporte de modo
-claro/oscuro automático según el sistema.
+Usa la paleta de colores real de la app iOS (`UIColor+CuidaPata.swift`). El tema arranca siempre en
+**claro**, con un botón (ícono sol/luna en el encabezado) para pasar a oscuro manualmente; la
+elección se recuerda en el navegador.
 
 ## 1. Requisitos
 
@@ -49,28 +50,20 @@ CRUD completo usando `/api/pets`:
   (`WHERE dueno_id = req.user.id`), así que el panel muestra las mascotas registradas bajo la
   propia cuenta de administrador, no las de todos los dueños del sistema.
 
-### Servicios
-La API no tiene una tabla/CRUD independiente para "servicios": viven dentro del perfil de cada
-cuidador (`perfiles_cuidador.servicios_ofrecidos`, un arreglo JSON). Por eso esta sección ofrece:
-- Un **catálogo de lectura** de todos los cuidadores, sus servicios, tarifa y disponibilidad
-  (`GET /api/sitters`), filtrable por distrito y tipo de servicio.
-- Un formulario para **editar los servicios de tu propia cuenta** (`PUT /api/sitters/me`), ya que
-  toda cuenta `admin` tiene también un perfil de cuidador creado automáticamente por la API.
-
 ## 4. Estructura
 
 ```
 src/
   api/          llamadas fetch a cada grupo de endpoints
   context/      AuthContext (login, logout, token en localStorage)
-  components/   Sidebar, Topbar, Modal, Badge, etc.
-  pages/        Login, Inicio, Usuarios, Mascotas, Servicios
-  index.css     paleta de colores + estilos (modo claro/oscuro)
+                ThemeContext (tema claro/oscuro, persistido en localStorage)
+  components/   AppHeader, Modal, Badge, etc.
+  pages/        Login, Inicio, Usuarios, Mascotas
+  index.css     paleta de colores + estilos (tema vía [data-theme])
 ```
 
-## 5. Si quieres CRUD completo de Usuarios o un catálogo real de Servicios
+## 5. Si quieres CRUD completo de Usuarios
 
 Eso requiere agregar endpoints nuevos en `CuidaPata-API-main` (por ejemplo `PUT /api/admin/users/:id`,
-`DELETE /api/admin/users/:id`, o una tabla `servicios` propia). El frontend ya está listo para
-consumirlos en cuanto existan — solo habría que sumar las funciones correspondientes en
-`src/api/`.
+`DELETE /api/admin/users/:id`). El frontend ya está listo para consumirlos en cuanto existan — solo
+habría que sumar las funciones correspondientes en `src/api/`.

@@ -1,22 +1,17 @@
 import { createContext, useContext, useEffect, useState, useCallback } from 'react';
 
 /**
- * Equivalente web de TemaManager.swift: guarda la preferencia de tema en
- * localStorage ('sistema' | 'claro' | 'oscuro') y, si es 'sistema', sigue
- * prefers-color-scheme. Alternar manualmente nunca vuelve a dejarlo en
- * "sistema" (mismo comportamiento que TemaManager.alternar en iOS).
+ * Tema claro/oscuro con toggle manual. Por defecto siempre arranca en
+ * 'claro', salvo que el usuario ya haya elegido 'oscuro' antes en este
+ * navegador (se recuerda en localStorage).
  */
 const ThemeContext = createContext(null);
 const CLAVE = 'cp_tema_usuario';
 
-function sistemaPrefiereOscuro() {
-  return window.matchMedia('(prefers-color-scheme: dark)').matches;
-}
-
 export function ThemeProvider({ children }) {
-  const [tema, setTema] = useState(() => localStorage.getItem(CLAVE) || 'sistema');
+  const [tema, setTema] = useState(() => localStorage.getItem(CLAVE) || 'claro');
 
-  const esOscuro = tema === 'oscuro' || (tema === 'sistema' && sistemaPrefiereOscuro());
+  const esOscuro = tema === 'oscuro';
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', esOscuro ? 'dark' : 'light');
@@ -24,8 +19,7 @@ export function ThemeProvider({ children }) {
 
   const alternar = useCallback(() => {
     setTema((actual) => {
-      const actualOscuro = actual === 'oscuro' || (actual === 'sistema' && sistemaPrefiereOscuro());
-      const nuevo = actualOscuro ? 'claro' : 'oscuro';
+      const nuevo = actual === 'oscuro' ? 'claro' : 'oscuro';
       localStorage.setItem(CLAVE, nuevo);
       return nuevo;
     });

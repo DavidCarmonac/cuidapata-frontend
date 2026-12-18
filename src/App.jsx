@@ -7,7 +7,6 @@ import DashboardLayout from './pages/DashboardLayout';
 import Inicio from './pages/Inicio';
 import Usuarios from './pages/Usuarios';
 import Mascotas from './pages/Mascotas';
-import Servicios from './pages/Servicios';
 
 export default function App() {
   return (
@@ -27,7 +26,6 @@ export default function App() {
               <Route index element={<Inicio />} />
               <Route path="usuarios" element={<Usuarios />} />
               <Route path="mascotas" element={<Mascotas />} />
-              <Route path="servicios" element={<Servicios />} />
             </Route>
           </Routes>
         </BrowserRouter>
